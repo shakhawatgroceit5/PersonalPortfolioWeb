@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title | Prolio Admin</title>
+    <!--Bootstrap 5-->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!--Custom css-->
+    <link rel="stylesheet" href="~/Admin/css/components/admin-custom-site.css" />
+</head>
+<body class="bg-light">
+    <div>
+        @RenderBody()
+    </div>
+    <!--Jquery-->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <!--Bootstrap js-->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!--Page Scripts-->
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

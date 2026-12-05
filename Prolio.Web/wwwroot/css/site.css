@@ -1,31 +1,64 @@
-html {
-  font-size: 14px;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Baloo Bhai 2", sans-serif;
+    font-optical-sizing: auto;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+:root {
+    /* Header-background-color */
+    --header-color1: #e6e8e6;
+    --header-color2: #edf2f4;
+    --HeaderBlackColor: #000;
+    --HeroSectionColor: #1f0707;
+    --lawngreen: lawngreen;
+    /* header icon background-color */
+    --header-color3: #98b7fb;
+    /* text-color */
+    --yellow-text-color: yellow;
+    /* --image background color */
+    --yellow-background-image-color: yellow;
+    --lawngreen-backgroung-image-color: lawngreen;
+    /* button color */
+    --yellow-button-color: yellow;
+    /* box-shadow */
+    --boxShadow: rgba(0, 0, 0, 0.25) 0px 0.0625em 0.0625em, rgba(0, 0, 0, 0.25) 0px 0.125em 0.5em, rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset;
+    --color1: #be93d4;
+    --color2: #4361ee;
+    --color3: #9b5de5;
+    --color4: #8338ec;
+    --lawngreenColor: lawngreen;
+    --whiteColor: #ffffff;
+    --blackColor: #000;
+    --dark-blackColor: #222;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
+html,
 body {
-  margin-bottom: 60px;
+    min-height: 100%;
+    margin: 0;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Complete Page Layout */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* Header */
+.main-container {
+    flex-shrink: 0;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+/* Footer */
+footer {
+    flex-shrink: 0;
 }

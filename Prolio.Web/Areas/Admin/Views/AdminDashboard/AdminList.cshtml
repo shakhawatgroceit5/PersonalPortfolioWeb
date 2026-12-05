@@ -1,0 +1,521 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <!-- =============================== -->
+    <!-- Dashboard Header -->
+    <!-- =============================== -->
+    @* <div class="mb-4">
+
+        <h2 class="fw-bold">
+            Dashboard
+        </h2>
+
+        <p class="text-muted mb-0">
+            Welcome to your PPAPP Admin Dashboard.
+        </p>
+
+    </div> *@
+
+    <!-- Statistics Cards -->
+
+    <div class="row g-4">
+        <!-- Total Messages -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex
+                        justify-content-between
+                        align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Total Messages
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                @ViewBag.TotalMessage
+                            </h2>
+
+                        </div>
+
+                        <div class="bg-primary
+                            text-white
+                            rounded-circle
+                            d-flex
+                            align-items-center
+                            justify-content-center"
+                             style="width: 55px; height: 55px;">
+
+                            <i class="fa-solid fa-envelope fa-lg"></i>
+
+                        </div>
+
+                    </div>
+
+                    <a asp-area="Admin"
+                       asp-controller="AdminContactMessage"
+                       asp-action="Index"
+                       class="small text-decoration-none">
+
+                        View Messages
+                        <i class="fa-solid fa-arrow-right ms-1"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Unread Messages -->
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex
+                        justify-content-between
+                        align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Unread Messages
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                @ViewBag.TotalUnreadMessage
+                            </h2>
+
+                        </div>
+
+                        <div class="bg-warning
+                            text-dark
+                            rounded-circle
+                            d-flex
+                            align-items-center
+                            justify-content-center"
+                             style="width: 55px; height: 55px;">
+
+                            <i class="fa-solid fa-envelope-open-text fa-lg"></i>
+
+                        </div>
+
+                    </div>
+
+                    <a asp-area="Admin"
+                       asp-controller="AdminContactMessage"
+                       asp-action="Index"
+                       class="small text-decoration-none">
+
+                        Check Messages
+                        <i class="fa-solid fa-arrow-right ms-1"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+        @* ------------------------------------------------------------- *@
+        <!-- Total Users -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex
+                        justify-content-between
+                        align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Total Users
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                @ViewBag.TotalUsers
+                            </h2>
+
+                        </div>
+
+                        <div class="bg-success
+                            text-white
+                            rounded-circle
+                            d-flex
+                            align-items-center
+                            justify-content-center"
+                             style="width: 55px; height: 55px;">
+
+                            <i class="fa-solid fa-folder-open fa-lg"></i>
+
+                        </div>
+
+                    </div>
+
+                    <a asp-area="Admin"
+                       asp-controller="AdminAccount"
+                       asp-action="AdminSignin"
+                       class="small text-decoration-none">
+
+                        View Users
+                        <i class="fa-solid fa-arrow-right ms-1"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+        @* --------------------------------------------------------------------- *@
+        <!-- Total Skills -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex
+                        justify-content-between
+                        align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Skills
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                @ViewBag.TotalSkill
+                            </h2>
+
+                        </div>
+
+                        <div class="bg-info
+                            text-white
+                            rounded-circle
+                            d-flex
+                            align-items-center
+                            justify-content-center"
+                             style="width: 55px; height: 55px;">
+
+                            <i class="fa-solid fa-code fa-lg"></i>
+
+                        </div>
+
+                    </div>
+
+                    <a asp-area="Admin"
+                       asp-controller="AdminSkill"
+                       asp-action="Index"
+                       class="small text-decoration-none">
+
+                        View Skills
+                        <i class="fa-solid fa-arrow-right ms-1"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =============================== -->
+    <!-- Experience Statistics -->
+    <!-- =============================== -->
+    @* <div class="row mt-4">
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body">
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center">
+
+                        <div>
+
+                            <h6 class="text-muted">
+                                Experiences
+                            </h6>
+
+                            <h3 class="fw-bold">
+                                @ViewBag.TotalExperiences
+                            </h3>
+
+                        </div>
+
+                        <i class="fa-solid
+                                  fa-briefcase
+                                  fa-2x
+                                  text-secondary">
+                        </i>
+
+                    </div>
+
+                    <a asp-area="Admin"
+                       asp-controller="Experience"
+                       asp-action="Index"
+                       class="btn btn-outline-dark btn-sm">
+
+                        Manage Experience
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div> *@
+
+</div>
+<!-- Recent Messages -->
+<div class="card border-0 shadow-sm mt-4">
+    <!-- Card Header -->
+    <div class="card-header bg-dark text-white
+        d-flex justify-content-between
+        align-items-center">
+        <div>
+            <h5 class="mb-0">
+                <i class="fa-solid fa-envelope me-2"></i>
+                Recent Messages
+            </h5>
+        </div>
+        <div>
+            @if (ViewBag.TotalUnreadMessage > 0)
+            {
+                <span class="badge bg-warning text-dark">
+
+                    <i class="fa-solid fa-envelope me-1"></i>
+
+                    @ViewBag.TotalUnreadMessage Unread
+
+                </span>
+            }
+            else
+            {
+                <span class="badge bg-success">
+
+                    <i class="fa-solid fa-check me-1"></i>
+
+                    All Read
+
+                </span>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- Card Body -->
+    <div class="card-body p-0">
+
+        @if (ViewBag.TotalRecentMessage != null &&
+                ViewBag.TotalRecentMessage.Count > 0)
+        {
+            <div class="table-responsive">
+
+                <table class="table table-hover
+                    align-middle mb-0">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th class="ps-4">
+                                Name
+                            </th>
+
+                            <th>
+                                Subject
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th class="text-center">
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @foreach (var message
+                                            in ViewBag.TotalRecentMessage)
+                        {
+                            <tr class="@(
+                                message.IsRead
+                                    ? ""
+                                    : "table-warning"
+                                                    )">
+
+                                <!-- Name -->
+                                <td class="ps-4">
+
+                                    <div class="fw-bold">
+                                        @message.Name
+                                    </div>
+
+                                    <small class="text-muted">
+                                        @message.Email
+                                    </small>
+
+                                </td>
+
+
+                                <!-- Subject -->
+                                <td>
+
+                                    @if (message.Subject.Length > 40)
+                                    {
+                                        @message.Subject.Substring(0, 40)
+                                        ;
+                                    }
+                                    else
+                                    {
+                                        @message.Subject
+                                    }
+
+                                </td>
+
+
+                                <!-- Date -->
+                                <td>
+
+                                    <small>
+
+                                        @message.CreatedAt
+
+                                    </small>
+
+                                </td>
+
+
+                                <!-- Status -->
+                                <td>
+
+                                    @if (message.IsRead)
+                                    {
+                                        <span class="badge bg-success">
+
+                                            <i class="fa-solid fa-check me-1"></i>
+
+                                            Read
+
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">
+
+                                            <i class="fa-solid fa-envelope me-1"></i>
+
+                                            Unread
+
+                                        </span>
+                                    }
+
+                                </td>
+
+
+                                <!-- Action -->
+                                <td class="text-center">
+
+                                    <a asp-area="Admin"
+                                       asp-controller="AdminContactMessage"
+                                       asp-action="Details"
+                                       asp-route-id="@message.Id"
+                                       class="btn btn-sm btn-primary">
+
+                                        <i class="fa-solid fa-eye"></i>
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <!-- No Messages -->
+
+            <div class="text-center py-5">
+
+                <i class="fa-solid
+                    fa-envelope-open-text
+                    fa-3x
+                    text-muted
+                    mb-3">
+                </i>
+
+                <h5 class="fw-bold">
+                    No Messages Yet
+                </h5>
+
+                <p class="text-muted mb-0">
+                    Contact messages will appear here.
+                </p>
+
+            </div>
+        }
+
+    </div>
+
+
+    <!-- Card Footer -->
+    <div class="card-footer bg-white text-end">
+
+        <a asp-area="Admin"
+           asp-controller="AdminContactMessage"
+           asp-action="Index"
+           class="btn btn-outline-primary btn-sm">
+
+            View All Messages
+
+            <i class="fa-solid fa-arrow-right ms-1"></i>
+
+        </a>
+
+    </div>
+
+</div>

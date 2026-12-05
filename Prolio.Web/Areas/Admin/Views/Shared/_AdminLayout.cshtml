@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@TempData["Title"]  Prolio|Admin</title>
+    <!--Bootstrap 5 cdn-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.9.1/dist/css/adminlte.min.css" />
+    <!--Bootstrap Icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <!--AdminLTE CSS-->
+    <link rel="stylesheet" href="~/Admin/css/adminlte.css" />
+    <!--Custom Admin css-->
+    <link rel="stylesheet" href="~/Admin/css/components/admin-custom-site.css" />
+</head>
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <div class="app-wrapper">
+        <!--Navbar-->
+        <nav class="app-header navbar navbar-expand bg-body">
+            <!--Left Navbar-->
+            <div class="container-fluid">
+                <ul class="navbar-nav">
+                    <!--Sidebar Toggle Button-->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-lte-toggle="sidebar" role="button">
+                            <i class="fa-solid fa-bars"></i>
+                        </a>
+                    </li>
+                </ul>
+                <!--Right Navbar-->
+                <ul class="navbar-nav ms-auto">
+                    @* <div class="user-profile">
+                        <span class="user-icon">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                    </div> *@
+                    <li class="nav-item">
+                        <span class="nav-link fw-bold">Admin | <span class="fw-normal">@User.Identity?.Name</span></span>
+                    </li>
+                   <li class="nav-item">
+                        <!--Admin Logout Button-->
+                        <form asp-area="Admin" asp-controller="AdminAccount" asp-action="AdminLogout" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger btn-sm mt-1">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </form>
+                   </li>
+                </ul>
+            </div>
+        </nav>
+        <!--Sidebar-->
+        <aside class="app-sidebar bg-dark shadow" data-bs-theme="dark">
+            <!--Sidebar Menu-->
+            <div class="sidebar-brand">
+                <a asp-area="" asp-controller="" asp-action="" class="brand-link text-decoration-none">
+                    <span class="brand-text fw-light fw-bold" style="color:lawngreen">Prolio.Web</span>
+                </a>
+            </div>
+            <!--Sidebar wrapper-->
+            <div class="sidebar-wrapper">
+                <!--User Panel-->
+                <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                    <div class="info">
+                        <a href="" class="d-block text-decoration-none"></a>
+                    </div>
+                </div>
+                <!--Navigation-->
+                <nav class="mt-2">
+                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
+                        <!--Dashboard-->
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="AdminDashboard" asp-action="AdminList" class="nav-link active">
+                                <i class="nav-icon fa-solid fa-gauge-high"></i>
+                                <p class="fw-bold">Dashboard</p>
+                            </a>
+                        </li>
+                        <!--About-->
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="AdminAbout" asp-action="Index" class="nav-link">
+                                <i class="nav-icon fa-solid fa-user"></i>
+                                <p class="fw-bold">Abouts</p>
+                            </a>
+                        </li>
+                        <!--Skills-->
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="AdminSkill" asp-action="Index" class="nav-link">
+                                <i class="nav-icon fa-solid fa-code"></i>
+                                <p class="fw-bold">Skills</p>
+                            </a>
+                        </li>
+                        <!--Projects-->
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Projects" asp-action="Index" class="nav-link">
+                                <i class="nav-icon fa-solid fa-folder-open"></i>
+                                <p class="fw-bold">Projects</p>
+                            </a>
+                        </li>
+                        <!--Experiences-->
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Experiences" asp-action="Index" class="nav-link">
+                                <i class="nav-icon fa-solid fa-briefcase"></i>
+                                <p class="fw-bold">Experiences</p>
+                            </a>
+                        </li>
+                        <!--Educations-->
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Educations" asp-action="Index" class="nav-link">
+                                <i class="nav-icon fa-solid fa-graduation-cap"></i>
+                                <p class="fw-bold">Educations</p>
+                            </a>
+                        </li>
+                        <!--Contact Messages-->
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="AdminContactMessage" asp-action="Index" class="nav-link">
+                                <i class="nav-icon fa-solid fa-envelope"></i>
+                                <p class="fw-bold">Contact Messages</p>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <!--Main Content-->
+        <main class="app-main">
+            <!--Content Header-->
+            <div class="app-content-header">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <h3 class="mb-0"></h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Content Body-->
+            <div class="app-content">
+                <div class="container-fluid">
+                    @RenderBody()
+                </div>
+            </div>
+        </main>
+        <!--Footer-->
+        <footer class="app-footer">
+            <p>
+                Copyright &copy; @DateTime.Now.Year <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none fw-bold" style="color:lawngreen">Prolio.Web</a>. All rights reserved.
+            </p>
+        </footer>
+    </div>
+    <!--Popper-->
+    <!--Bootstrap js-->
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.9.1/dist/js/adminlte.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.9.1/dist/js/adminlte.min.js"></script>
+    <!--AdminLTE JS-->
+    <script src="~/Admin/js/adminlte.js"></script>
+    <!--Custom Admin JS-->
+    <script src="~/Admin/js/components-js/admin-custom-site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
