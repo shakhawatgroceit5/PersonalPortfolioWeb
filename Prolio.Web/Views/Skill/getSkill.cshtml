@@ -1,0 +1,123 @@
+﻿@model IEnumerable<Prolio.Web.Models.Skill>
+@{
+    ViewData["Title"] = "Skill";
+}
+
+<section class="skills-section" id="skills">
+
+    <div class="skills-container">
+
+        <!-- SECTION HEADER -->
+
+        <div class="skills-header">
+
+            <span class="skills-subtitle">
+                WHAT I KNOW
+            </span>
+
+            <h1 class="skills-heading">
+                My Technical <span>Skills</span>
+            </h1>
+
+            <p class="skills-description">
+                Technologies and tools I use to build modern,
+                scalable and responsive web applications.
+            </p>
+
+            <div class="skills-title-line">
+                <span></span>
+            </div>
+
+        </div>
+
+
+        <!-- SKILLS GRID -->
+        @if (Model != null && Model.Any())
+        {
+            <div class="skills-grid">
+
+                @foreach (var skill in Model)
+                {
+                    var level = Math.Clamp(skill.Level, 0, 100);
+
+                    <article class="skill-card">
+
+                        <!-- CARD HEADER -->
+
+                        <div class="skill-card-header">
+
+                            <div class="skill-icon">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+
+                            <span class="skill-percentage">
+                                @level%
+                            </span>
+
+                        </div>
+
+
+                        <!-- SKILL DETAILS -->
+
+                        <div class="skill-details">
+
+                            <h3 class="skill-name">
+                                @skill.Name
+                            </h3>
+
+                            <p class="skill-category">
+                                @skill.Category
+                            </p>
+
+                        </div>
+
+
+                        <!-- PROGRESS BAR -->
+
+                        <div class="skill-progress-info">
+
+                            <span>Proficiency</span>
+
+                            <span>@level / 100</span>
+
+                        </div>
+
+                        <div class="skill-progress"
+                             role="progressbar"
+                             aria-label="@skill.Name proficiency"
+                             aria-valuenow="@level"
+                             aria-valuemin="0"
+                             aria-valuemax="100">
+
+                            <div class="skill-progress-fill"
+                                 style="--skill-level: @(level)%">
+                            </div>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <!-- EMPTY STATE -->
+
+            <div class="skills-empty">
+
+                <i class="fa-solid fa-code"></i>
+
+                <h3>No Skills Available</h3>
+
+                <p>
+                    Technical skills will be displayed here
+                    once they are added.
+                </p>
+
+            </div>
+        }
+
+    </div>
+
+</section>

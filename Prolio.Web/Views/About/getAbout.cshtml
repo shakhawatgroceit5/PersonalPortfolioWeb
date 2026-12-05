@@ -1,0 +1,88 @@
+﻿@model Prolio.Web.Models.About
+@{
+    ViewData["Title"] = "Home";
+}
+
+@if (Model != null)
+{
+    <section class="hero-section" id="home">
+
+        <div class="hero-container">
+
+            <div class="hero-content">
+
+                <span class="hero-greeting">
+                    Hello
+                </span>
+
+                <h1 class="hero-title">
+                    @Model.Name
+                </h1>
+
+                <h2 class="hero-subtitle">
+                    <span class="hero-highlight">
+                        @Model.Title
+                    </span>
+                </h2>
+
+                <p class="hero-description">
+                    @Model.Description
+                </p>
+
+                <div class="hero-actions">
+
+                    <a asp-controller="Skill"
+                       asp-action="getSkill"
+                       class="hero-btn primary-btn">
+                        Explore My Work
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a asp-controller="Contact" asp-action="ContactMessages"
+                       class="hero-btn secondary-btn">
+                        Contact Me
+                        <i class="fa-regular fa-envelope"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image-container">
+
+                <div class="hero-image-bg"></div>
+
+                <div class="hero-image-wrapper">
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Path))
+                    {
+                        <img src="@Url.Content("~/Admin/assets/about/" + Model.Path)"
+                             alt="@Model.Name - Profile Image"
+                             class="hero-profile-image"
+                             fetchpriority="high" />
+                    }
+                    else
+                    {
+                        <div class="hero-image-placeholder">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    }
+
+                </div>
+
+                <div class="hero-image-decoration decoration-one"></div>
+                <div class="hero-image-decoration decoration-two"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+}
+else
+{
+    <section class="hero-empty">
+        <h2>Welcome to My Portfolio</h2>
+        <p>About information is currently unavailable.</p>
+    </section>
+}

@@ -1,0 +1,117 @@
+﻿@model Prolio.Web.Models.ViewModel.SigninViewModel
+
+@{
+    ViewData["Title"] = "Admin Sign In";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminSigninLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Login</title>
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!--Custom css-->
+    <link rel="stylesheet" href="~/Admin/css/components/admin-custom-site.css" />
+</head>
+
+<body class="bg-light">
+
+    <div class="container">
+        <div class="row justify-content-center align-items-center"
+             style="min-height: 100vh;">
+
+            <div class="col-md-5">
+
+                <div class="card shadow border-0">
+                    <div class="card-body p-4">
+
+                        <h3 class="text-center mb-2">
+                            Admin Login
+                        </h3>
+
+                        <p class="text-center text-muted mb-4">
+                            Sign in to access your dashboard
+                        </p>
+
+                        @if (TempData["errorMessage"] != null)
+                        {
+                            <div class="alert alert-danger">
+                                @TempData["errorMessage"]
+                            </div>
+                        }
+
+                        <form asp-area="Admin"
+                              asp-controller="AdminAccount"
+                              asp-action="AdminSignin"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <div asp-validation-summary="ModelOnly"
+                                 class="text-danger mb-3">
+                            </div>
+
+                            <div class="mb-3">
+                                @* <label asp-for="Username"
+                                       class="form-label">
+                                    Username
+                                </label> *@
+
+                                <input asp-for="Username"
+                                       class="form-control"
+                                       placeholder="Enter username" />
+
+                                <span asp-validation-for="Username"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <div class="mb-3">
+                                @* <label asp-for="Password"
+                                       class="form-label">
+                                    Password
+                                </label> *@
+
+                                <input asp-for="Password"
+                                       type="password"
+                                       class="form-control"
+                                       placeholder="Enter password" />
+
+                                <span asp-validation-for="Password"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input asp-for="RememberMe"
+                                       class="form-check-input" />
+
+                                <label asp-for="RememberMe"
+                                       class="form-check-label">
+                                    Remember Me
+                                </label>
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-success w-100 fw-bold">
+                                Sign In
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+<!--Jquery-->
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+</html>
+

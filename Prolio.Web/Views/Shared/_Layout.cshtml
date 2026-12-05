@@ -3,48 +3,177 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Prolio.Web</title>
+    <title>@ViewData["Title"] Prolio</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Prolio.Web.styles.css" asp-append-version="true" />
+    <!--Bootstrap css-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.9.1/dist/css/adminlte.min.css" />
+    <!--Custom Signin css-->
+    <link rel="stylesheet" href="~/css/components/Signin.css" />
+    <!--Custom Header css-->
+    <link rel="stylesheet" href="~/css/components/header.css" />
+    <!--Custom Footer css-->
+    <link rel="stylesheet" href="~/css/components/footer.css" />
+    <!--Custom Hero Section css-->
+    <link rel="stylesheet" href="~/css/components/hero-section.css" />
+    <!--Custom Skills css-->
+    <link rel="stylesheet" href="~/css/components/skills.css" />
+    <!--Custom Contact css-->
+    <link rel="stylesheet" href="~/css/components/contact.css" />
+    <!-- google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Baloo+Bhai+2:wght@400..800&family=Baloo+Bhaina+2:wght@400..800&family=Baloo+Da+2:wght@400..800&family=Baloo+Paaji+2:wght@400..800&family=Baloo+Tamma+2:wght@400..800&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+    <!-- font awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Prolio.Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+    <header class="main-container">
+        <div class="header-inner">
+            <!-- Brand Logo -->
+            <div class="header-logo">
+                <a asp-controller="Home" asp-action="Home" aria-label="Portfolio Home">
+                    <span class="logo-icon">
+                        <i class="fa-solid fa-code gradient-icon"></i>
+                    </span>
+                    <span class="text-btn">Prolio</span>
+                </a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button class="nav-toggle"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="headerNavigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <!-- Navigation & Authentication -->
+            <div class="header-navigation" id="headerNavigation">
+                <!-- Navigation Links -->
+                <nav class="navbar-list" aria-label="Main navigation">
+                    <ul>
+                        <li>
+                            <a asp-controller="Home" asp-action="Home"
+                               class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")">
+                                Home
+                            </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+
+                        <li><a asp-controller="About" asp-action="getAbout" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "About" ? "active" : "")">About</a></li>
+                        <li><a href="/#projects">Projects</a></li>
+
+                        <li>
+                            <a asp-controller="Skill" asp-action="getSkill"
+                               class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Skill" ? "active" : "")">
+                                Skills
+                            </a>
+                        </li>
+
+                        <li><a href="/#experiences">Experiences</a></li>
+                        <li>
+                            <a asp-controller="Contact" asp-action="ContactMessages"
+                               class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Contact" ? "active" : "")">Contact</a>
                         </li>
                     </ul>
+                </nav>
+
+                <!-- Authentication -->
+                <div class="auth-button">
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="user-profile">
+                            <span class="user-icon">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+
+                            <span class="user-name">
+                                @User.Identity.Name
+                            </span>
+
+                            <a asp-controller="Account"
+                               asp-action="LogOut"
+                               class="logout-list">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                Sign Out
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account"
+                           asp-action="SignIn"
+                           class="login-list">
+                            Sign In
+                        </a>
+
+                        <a asp-controller="Account"
+                           asp-action="SignUp"
+                           class="signup-list">
+                            Sign Up
+                        </a>
+                    }
+
                 </div>
+
             </div>
-        </nav>
+
+        </div>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+    <!--Main Content-->
+        <main class="main-content">
             @RenderBody()
         </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Prolio.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <div class="footer-content">
+
+                <!-- Logo -->
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="footer-logo">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Prolio</span>
+                </a>
+
+                <!-- Copyright -->
+                <p class="footer-copyright">
+                    &copy; @DateTime.Now.Year
+                    <strong>Prolio</strong>.
+                    All Rights Reserved.
+                </p>
+
+                <!-- Footer Links -->
+                <div class="footer-links">
+                    <a asp-controller="Home" asp-action="Home">Home</a>
+                    <a asp-controller="About" asp-action="getAbout">About</a>
+                    <a href="/#projects">Projects</a>
+                    <a asp-controller="Contact" asp-action="ContactMessages">Contact</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    Designed & Developed with
+                    <i class="fa-solid fa-heart"></i>
+                    by <span>Prolio</span>
+                </p>
+            </div>
+
         </div>
     </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.9.1/dist/js/adminlte.min.js"></script>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/Admin/js/components-js/AdminAbouts.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+
