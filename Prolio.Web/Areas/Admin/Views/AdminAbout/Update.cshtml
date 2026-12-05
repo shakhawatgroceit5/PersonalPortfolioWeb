@@ -1,0 +1,125 @@
+﻿@model Prolio.Web.Models.About
+
+@{
+    ViewData["Title"] = "Add About";
+}
+
+<div class="card">
+
+    <div class="card-header">
+        <h3 class="card-title">
+            Update About
+        </h3>
+    </div>
+
+    <form asp-area="Admin" asp-controller="AdminAbout"
+          asp-action="Update"
+          method="post" enctype="multipart/form-data">
+
+        @* @Html.AntiForgeryToken() *@
+
+        <div class="card-body">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+
+            <!-- Name -->
+
+            <div class="mb-3">
+
+                <label asp-for="Name"
+                       class="form-label">
+                    Name
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Enter your name" />
+                <input type="hidden" asp-for="Id" />
+
+                @* <span asp-validation-for="Name"
+                      class="text-danger">
+                </span> *@
+
+            </div>
+
+            @* Title *@
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">Title</label>
+                <input asp-for="Title" class="form-control" placeholder="Enter your title" />
+            </div>
+            <!-- Description -->
+
+            <div class="mb-3">
+
+                <label asp-for="Description"
+                       class="form-label">
+                    Description
+                </label>
+
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="6"
+                          placeholder="Enter description">
+                </textarea>
+
+                @* <span asp-validation-for="Description"
+                      class="text-danger">
+                </span> *@
+
+            </div>
+
+
+            <!-- Profile Image -->
+
+            <div class="mb-3">
+
+                <label asp-for="ImagePath"
+                       class="form-label">
+                    About Image
+                </label>
+
+                <input asp-for="ImagePath"
+                       type="file"
+                       class="form-control" id="ChooseImg" accept="image/*" />
+
+                @* <span asp-validation-for="ProfileImage"
+                      class="text-danger">
+                </span> *@
+
+            </div>
+            <div class="mb-3">
+                <img id="PrevImg" src="~/Admin/assets/about/@Model.Path" style="width:100px;height:100px;border:1px solid #ddd;border-radius:10px; padding:10px;" alt="About Image" />
+            </div>
+
+        </div>
+
+
+        <div class="card-footer">
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                <i class="fa-solid fa-save"></i>
+                Update
+
+            </button>
+
+            <a asp-controller="AdminAbout"
+               asp-action="Index"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+@section scripts {
+    <script src="~/Admin/js/components-js/AdminAbouts.js"></script>
+}

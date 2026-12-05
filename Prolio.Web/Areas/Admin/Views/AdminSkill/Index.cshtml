@@ -1,0 +1,133 @@
+﻿@model IEnumerable<Prolio.Web.Models.Skill>
+
+<div class="container">
+    <div class="row">
+        <div class="col">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold">All Skills</h2>
+
+                <a asp-controller="AdminSkill"
+                   asp-action="Create"
+                   class="btn btn-success">
+                    <i class="fa-solid fa-plus me-1"></i>
+                    Add Skill
+                </a>
+            </div>
+            <div class="card-body p-0">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead class="table-light">
+                                <tr class="text-center">
+                                    <th>Id</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Level</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @{
+                                    int count = 1;
+                                }
+
+                                @foreach (var skill in Model)
+                                {
+                                    <tr class="text-center">
+
+                                        <td>@count</td>
+
+                                        <td>
+                                            <strong>@skill.Name</strong>
+                                        </td>
+
+                                        <td>
+                                            <span class="badge bg-light text-dark border">@skill.Category</span>
+                                        </td>
+
+                                        <td style="min-width: 180px;">
+                                            <div class="d-flex align-items-center gap-2">
+
+                                                <div class="progress flex-grow-1"
+                                                     style="height: 8px;">
+
+                                                    <div class="progress-bar"
+                                                         role="progressbar"
+                                                         style="width: @(skill.Level)%;"
+                                                         aria-valuenow="@skill.Level"
+                                                         aria-valuemin="0"
+                                                         aria-valuemax="100">
+                                                    </div>
+
+                                                </div>
+
+                                                <small class="fw-bold">
+                                                    @skill.Level%
+                                                </small>
+
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            @if (skill.IsActive)
+                                            {
+                                                <span class="badge bg-success">
+                                                    Active
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">
+                                                    Inactive
+                                                </span>
+                                            }
+                                        </td>
+
+                                        <td>
+                                            <small class="text-muted">@skill.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</small>
+                                        </td>
+
+                                        <td class="text-end">
+                                            <a asp-controller="AdminSkill"
+                                               asp-action="Update"
+                                               asp-route-id="@skill.Id" class="btn btn-sm btn-outline-primary me-1">
+                                                <i class="fa-solid fa-pen"></i>
+                                            </a>
+
+                                            <a asp-controller="AdminSkill"
+                                               asp-action="Delete"
+                                               asp-route-id="@skill.Id" class="btn btn-sm btn-outline-danger me-1">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </a>
+                                        </td>
+
+                                    </tr>
+
+                                    count++;
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+
+                else
+                {
+                    <div class="alert alert-info text-center">
+                        No skills found. Please add your first skill.
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

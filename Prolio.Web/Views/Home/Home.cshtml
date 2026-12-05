@@ -1,0 +1,130 @@
+﻿@using Prolio.Web.Models
+
+@{
+    ViewData["Title"] = "";
+    var about = ViewBag.About as About;
+}
+
+@if (about != null)
+{
+    <section class="hero-section" id="home">
+
+        <div class="hero-container">
+
+            <!-- LEFT CONTENT -->
+            <div class="hero-content">
+
+                <span class="hero-greeting">
+                    <span class="greeting-line"></span>
+                    Hello
+                </span>
+
+                <h1 class="hero-title">
+                    @about.Name
+                </h1>
+
+                <h2 class="hero-subtitle">
+                <span class="hero-highlight">@about.Title</span>
+                </h2>
+
+                <p class="hero-description">
+                    @about.Description
+                </p>
+
+                <!-- CTA BUTTONS -->
+                <div class="hero-actions">
+
+                    <a asp-controller="Skill"
+                       asp-action="getSkill"
+                       class="hero-btn primary-btn">
+
+                        Explore My Work
+
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a asp-controller="Contact" asp-action="ContactMessages"
+                       class="hero-btn secondary-btn">
+
+                        Contact Me
+
+                        <i class="fa-regular fa-envelope"></i>
+                    </a>
+
+                </div>
+
+                <!-- SOCIAL LINKS -->
+                <div class="hero-social">
+
+                    <span class="social-label">
+                        Follow Me
+                    </span>
+
+                    <div class="social-links">
+
+                        <a href="https://github.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+
+                        <a href="https://linkedin.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://instagram.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT PROFILE IMAGE -->
+            <div class="hero-image-container">
+
+                <div class="hero-image-bg"></div>
+
+                <div class="hero-image-wrapper">
+
+                    @if (!string.IsNullOrWhiteSpace(about.Path))
+                    {
+                        <img src="@Url.Content("~/Admin/assets/about/" + about.Path)"
+                             alt="@about.Name - Profile Image"
+                             class="hero-profile-image"
+                             fetchpriority="high" />
+                    }
+                    else
+                    {
+                        <div class="hero-image-placeholder">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    }
+
+                </div>
+
+                <div class="hero-image-decoration decoration-one"></div>
+                <div class="hero-image-decoration decoration-two"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+}
+else
+{
+    <section class="hero-empty">
+        <h2>Welcome to My Portfolio</h2>
+        <p>About information is currently unavailable.</p>
+    </section>
+}

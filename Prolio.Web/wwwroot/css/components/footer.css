@@ -1,0 +1,126 @@
+﻿
+/* ================================
+   FOOTER SECTION
+================================ */
+
+.site-footer {
+    width: 100%;
+    background: var(--HeaderBlackColor, #0b111a);
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    color: #aab4c2;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px 40px 15px;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Logo */
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+    .footer-logo i {
+        color: var(--lawngreen, lawngreen);
+        font-size: 25px;
+    }
+
+    .footer-logo:hover {
+        color: var(--lawngreen, lawngreen);
+    }
+
+/* Copyright */
+
+.footer-copyright {
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+    color: #aab4c2;
+}
+
+    .footer-copyright strong {
+        color: #fff;
+    }
+
+/* Navigation */
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+    .footer-links a {
+        color: #aab4c2;
+        font-size: 14px;
+        text-decoration: none;
+        transition: .3s ease;
+    }
+
+        .footer-links a:hover {
+            color: var(--lawngreen, lawngreen);
+        }
+
+/* Bottom */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 22px;
+    padding-top: 15px;
+    text-align: center;
+}
+
+    .footer-bottom p {
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .footer-bottom i,
+    .footer-bottom span {
+        color: var(--lawngreen, lawngreen);
+    }
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .footer-container {
+        padding: 25px 20px 15px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-links {
+        gap: 12px;
+    }
+
+        .footer-links a {
+            font-size: 13px;
+        }
+}

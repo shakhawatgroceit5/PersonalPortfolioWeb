@@ -1,0 +1,151 @@
+﻿@model Prolio.Web.Models.ViewModel.SignupViewModel
+@{
+    ViewData["Title"] = "Create Account";
+}
+<section class="auth-section signup-section">
+    <div class="auth-container">
+
+        <div class="auth-info">
+            <span class="auth-info-tag">P-UI PORTFOLIO</span>
+
+            <h1>
+                Start Your<br />
+                <span>Journey With Us.</span>
+            </h1>
+
+            <p>
+                Create your account and become part of our community.
+                Register to access your account and explore more.
+            </p>
+
+            <div class="auth-info-footer">
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure Account Registration
+            </div>
+        </div>
+
+        <div class="auth-card signup-card">
+
+            <div class="auth-heading">
+                <span class="auth-subtitle">CREATE ACCOUNT</span>
+                <h2>Sign <span>Up</span></h2>
+                <p>Please fill in your details to create an account.</p>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="auth-success">
+                    <i class="fa-solid fa-circle-check"></i>
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            <form asp-action="SignUp" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="auth-validation-summary">
+                </div>
+
+                <div class="auth-form-group">
+                    <label asp-for="Username"></label>
+                    <div class="auth-input-wrapper">
+                        <i class="fa-regular fa-user"></i>
+                        <input asp-for="Username"
+                               placeholder="Enter username"
+                               autocomplete="username" />
+                    </div>
+                    <span asp-validation-for="Username"
+                          class="auth-error"></span>
+                </div>
+
+                <div class="auth-form-group">
+                    <label asp-for="Email"></label>
+                    <div class="auth-input-wrapper">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input asp-for="Email"
+                               type="email"
+                               placeholder="Enter email address"
+                               autocomplete="email" />
+                    </div>
+                    <span asp-validation-for="Email"
+                          class="auth-error"></span>
+                </div>
+
+                <div class="auth-form-group">
+                    <label asp-for="Mobile"></label>
+                    <div class="auth-input-wrapper">
+                        <i class="fa-solid fa-phone"></i>
+                        <input asp-for="Mobile"
+                               type="tel"
+                               placeholder="Enter mobile number"
+                               autocomplete="tel" />
+                    </div>
+                    <span asp-validation-for="Mobile"
+                          class="auth-error"></span>
+                </div>
+
+                <div class="auth-form-row">
+
+                    <div class="auth-form-group">
+                        <label asp-for="Password"></label>
+                        <div class="auth-input-wrapper">
+                            @* <i class="fa-solid fa-lock"></i> *@
+                            <input asp-for="Password"
+                                   type="password"
+                                   id="signupPassword"
+                                   placeholder="Password"
+                                   autocomplete="new-password" />
+                            <button type="button"
+                                    class="auth-password-toggle"
+                                    data-password-toggle="signupPassword"
+                                    aria-label="Show password">
+                                @* <i class="fa-regular fa-eye"></i> *@
+                            </button>
+                        </div>
+                        <span asp-validation-for="Password"
+                              class="auth-error"></span>
+                    </div>
+
+                    <div class="auth-form-group">
+                        <label asp-for="ConfirmPassword"></label>
+                        <div class="auth-input-wrapper">
+                            @* <i class="fa-solid fa-lock"></i> *@
+                            <input asp-for="ConfirmPassword"
+                                   type="password"
+                                   id="signupConfirmPassword"
+                                   placeholder="Confirm password"
+                                   autocomplete="new-password" />
+                            <button type="button"
+                                    class="auth-password-toggle"
+                                    data-password-toggle="signupConfirmPassword"
+                                    aria-label="Show password">
+                                @* <i class="fa-regular fa-eye"></i> *@
+                            </button>
+                        </div>
+                        <span asp-validation-for="ConfirmPassword"
+                              class="auth-error"></span>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="auth-submit-btn">
+                    Create Account
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <div class="auth-bottom-text">
+                Already have an account?
+                <a asp-controller="Account" asp-action="SignIn">
+                    Sign In
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+@section Scripts{
+   <partial name="_ValidationScriptsPartial" />
+}
